@@ -22,8 +22,7 @@ jobs:
         run: |
           flutter create --org com.repairtrack --project-name repairtrack --platforms android _app
           rm -rf _app/lib _app/test
-          cp -r repairtrack/lib repairtrack/test
-          repairtrack/pubspec.yaml _app/
+          cp -r repairtrack/lib repairtrack/test repairtrack/pubspec.yaml _app/
 
       - name: Android settings
         working-directory: _app
