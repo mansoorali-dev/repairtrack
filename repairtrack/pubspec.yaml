@@ -1,0 +1,33 @@
+name: repairtrack
+description: RepairTrack - an offline-first repair shop management app.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.0.0       # state management (BLoC / Cubit)
+  get_it: ^8.0.0             # dependency injection
+  drift: ^2.22.0             # local SQLite database
+  drift_flutter: ^0.2.0
+  supabase_flutter: ^2.8.0   # online backend (Postgres, auth, storage)
+  connectivity_plus: ^6.1.0  # detect internet changes
+  uuid: ^4.5.0
+  image_picker: ^1.1.2
+  url_launcher: ^6.3.1
+  path_provider: ^2.1.5
+  path: ^1.9.0
+  shared_preferences: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  drift_dev: ^2.22.0
+  build_runner: ^2.4.13
+
+flutter:
+  uses-material-design: true
