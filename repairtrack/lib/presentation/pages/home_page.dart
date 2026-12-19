@@ -34,7 +34,11 @@ class _HomePageState extends State<HomePage> {
               builder: (context, s) => IconButton(
                 tooltip: 'Sync now',
                 icon: s.syncing
-                    ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
                     : const Icon(Icons.sync),
                 onPressed: () => context.read<SyncCubit>().syncNow(),
               ),
@@ -42,7 +46,10 @@ class _HomePageState extends State<HomePage> {
             PopupMenuButton<String>(
               onSelected: (_) => context.read<AuthCubit>().signOut(),
               itemBuilder: (_) => [
-                PopupMenuItem(value: 'out', child: Text('Sign out (${user.name}, ${user.role.name})')),
+                PopupMenuItem(
+                  value: 'out',
+                  child: Text('Sign out (${user.name}, ${user.role.name})'),
+                ),
               ],
             ),
           ],
@@ -51,7 +58,9 @@ class _HomePageState extends State<HomePage> {
           children: [
             const _SyncBanner(),
             Expanded(
-              child: _tab == 0 || !user.isOwner ? JobsPage(user: user) : const ReportsPage(),
+              child: _tab == 0 || !user.isOwner
+                  ? JobsPage(user: user)
+                  : const ReportsPage(),
             ),
           ],
         ),
@@ -60,8 +69,14 @@ class _HomePageState extends State<HomePage> {
                 selectedIndex: _tab,
                 onDestinationSelected: (i) => setState(() => _tab = i),
                 destinations: const [
-                  NavigationDestination(icon: Icon(Icons.list_alt), label: 'Jobs'),
-                  NavigationDestination(icon: Icon(Icons.bar_chart), label: 'Reports'),
+                  NavigationDestination(
+                    icon: Icon(Icons.list_alt),
+                    label: 'Jobs',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.bar_chart),
+                    label: 'Reports',
+                  ),
                 ],
               )
             : null,
@@ -81,16 +96,18 @@ class _SyncBanner extends StatelessWidget {
         late final String text;
         late final Color color;
         if (!s.online) {
-          text = 'Offline - working locally${s.pending > 0 ? ' (${s.pending} changes waiting)' : ''}';
+          text =
+              'Offline - working locally${s.pending > 0 ? ' (${s.pending} changes waiting)' : ''}';
           color = Colors.orange.shade700;
         } else if (s.syncing) {
           text = 'Syncing...';
           color = Colors.blue.shade700;
         } else if (s.conflicts > 0) {
-          text = '${s.conflicts} job(s) need your decision - open them to resolve';
+          text =
+              '${s.conflicts} job(s) need your decision - open them to resolve';
           color = Colors.red.shade700;
         } else if (s.error != null || s.pending > 0) {
-          text = '${s.pending} changes waiting to upload';
+          text = s.error ?? '${s.pending} changes waiting to upload';
           color = Colors.orange.shade700;
         } else {
           text = 'Online - everything synced';
@@ -100,7 +117,10 @@ class _SyncBanner extends StatelessWidget {
           width: double.infinity,
           color: color,
           padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
-          child: Text(text, style: const TextStyle(color: Colors.white, fontSize: 12)),
+          child: Text(
+            text,
+            style: const TextStyle(color: Colors.white, fontSize: 12),
+          ),
         );
       },
     );

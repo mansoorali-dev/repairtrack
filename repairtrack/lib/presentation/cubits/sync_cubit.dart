@@ -30,15 +30,14 @@ class SyncState {
     String? error,
     bool clearError = false,
     DateTime? lastSync,
-  }) =>
-      SyncState(
-        online: online ?? this.online,
-        syncing: syncing ?? this.syncing,
-        pending: pending ?? this.pending,
-        conflicts: conflicts ?? this.conflicts,
-        error: clearError ? null : (error ?? this.error),
-        lastSync: lastSync ?? this.lastSync,
-      );
+  }) => SyncState(
+    online: online ?? this.online,
+    syncing: syncing ?? this.syncing,
+    pending: pending ?? this.pending,
+    conflicts: conflicts ?? this.conflicts,
+    error: clearError ? null : (error ?? this.error),
+    lastSync: lastSync ?? this.lastSync,
+  );
 }
 
 /// Decides WHEN to synchronise:
@@ -55,21 +54,30 @@ class SyncCubit extends Cubit<SyncState> {
   final _subs = <StreamSubscription>[];
   Timer? _timer;
 
-  bool _isOnline(List<ConnectivityResult> r) => !r.contains(ConnectivityResult.none);
+  bool _isOnline(List<ConnectivityResult> r) =>
+      !r.contains(ConnectivityResult.none);
 
   Future<void> _start() async {
-    emit(state.copyWith(online: _isOnline(await _connectivity.checkConnectivity())));
+    emit(
+      state.copyWith(
+        online: _isOnline(await _connectivity.checkConnectivity()),
+      ),
+    );
 
-    _subs.add(_connectivity.onConnectivityChanged.listen((r) {
-      final wasOnline = state.online;
-      emit(state.copyWith(online: _isOnline(r)));
-      if (!wasOnline && state.online) syncNow();
-    }));
+    _subs.add(
+      _connectivity.onConnectivityChanged.listen((r) {
+        final wasOnline = state.online;
+        emit(state.copyWith(online: _isOnline(r)));
+        if (!wasOnline && state.online) syncNow();
+      }),
+    );
 
-    _subs.add(sl<WatchPending>()().listen((n) {
-      emit(state.copyWith(pending: n));
-      if (n > 0 && state.online) syncNow();
-    }));
+    _subs.add(
+      sl<WatchPending>()().listen((n) {
+        emit(state.copyWith(pending: n));
+        if (n > 0 && state.online) syncNow();
+      }),
+    );
 
     _timer = Timer.periodic(const Duration(seconds: 20), (_) {
       if (state.online) syncNow();
@@ -84,11 +92,18 @@ class SyncCubit extends Cubit<SyncState> {
     try {
       final r = await sl<SyncNow>()();
       if (!isClosed) {
-        emit(state.copyWith(syncing: false, conflicts: r.conflicts, lastSync: DateTime.now()));
+        emit(
+          state.copyWith(
+            syncing: false,
+            conflicts: r.conflicts,
+            lastSync: DateTime.now(),
+          ),
+        );
       }
     } catch (e) {
       // network dropped or server error: keep the outbox and try again later
-      if (!isClosed) emit(state.copyWith(syncing: false, error: 'Sync failed, will retry'));
+      if (!isClosed)
+        emit(state.copyWith(syncing: false, error: 'Sync failed: $e'));
     }
   }
 
