@@ -1,8 +1,5 @@
 # RepairTrack - offline-first repair shop app (Flutter)
 
-Follows the approved proposal: Flutter + Dart, Clean Architecture, Drift (SQLite) on the
-phone, Supabase online, flutter_bloc, get_it, connectivity_plus, Firebase App Distribution.
-
 ## Folder map (Clean Architecture)
 
 ```
@@ -25,7 +22,7 @@ test/                  unit tests for use cases
 Dependency direction: presentation -> domain <- data. The domain imports neither Flutter,
 Drift nor Supabase.
 
-## 1. Backend (5 minutes)
+## 1. Backend   
 
 1. Create a free project at supabase.com.
 2. SQL Editor -> paste `supabase/schema.sql` -> Run.
@@ -108,14 +105,4 @@ Fallback: upload the APK to Google Drive and share the link.
    same job's `estimate` and set `version` to 5. Reconnect phone A: the job shows a red warning
    and the owner picks "Keep mine" or "Use server copy".
 
-## 7. Collect feedback (Viva 2)
 
-Give 3-5 shop owners or friends the APK and the form in `docs/FEEDBACK_FORM.md`
-(copy the questions into a Google Form). Keep screenshots of the replies.
-
-## Known limits (be honest in the viva)
-
-- Role is chosen at sign-up (fine for a demo; production would let only the owner assign roles).
-- Pull downloads all rows (Supabase returns max 1000 rows per request) - fine for one small shop.
-- Android only; payments are recorded, not processed.
-- Customer tracking and photo upload need internet.
